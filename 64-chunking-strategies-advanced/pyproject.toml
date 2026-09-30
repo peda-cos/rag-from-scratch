@@ -1,0 +1,20 @@
+[project]
+name = "chunking-strategies-advanced"
+version = "0.1.0"
+description = "Five chunking strategies compared with recall@k on gold-labeled fixtures"
+readme = "README.md"
+requires-python = ">=3.14"
+license = { text = "MIT" }
+authors = [{ name = "Pedro Monteiro" }]
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["code"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.14"
+mypy_path = "code"
+strict = true
+files = ["code"]
