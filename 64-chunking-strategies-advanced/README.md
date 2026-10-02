@@ -117,7 +117,7 @@ Parameters: fixed window `size=500, overlap=100`; sentence `target=500`; recursi
 | semantic | 0.96 | 1.00 | 1.00 | 140 | 112 | 674 | 0 | 0 | 0 | 14 |
 | structural_markdown | 0.96 | 1.00 | 1.00 | 48 | 329 | 771 | 0 | 7 | 0 | 0 |
 
-R@3 and R@5 saturate on this fixture: every query finds some overlapping chunk within the top three for every strategy. R@1 is the discriminating column. The expected story is visible there:
+R@3 and R@5 saturate on this fixture: every query finds some overlapping chunk within the top three for every strategy. R@1 is the discriminating column; at R@3 semantic and sentence also tie at 1.00, so the semantic advantage is only visible at R@1. The expected story is visible there:
 
 | Fixture | Spec hypothesis | Measured at R@1 |
 |---|---|---|
@@ -140,6 +140,20 @@ Diagnostics are deliberately blunt proxies, but they expose the mechanisms:
 - **Over-segmentation and semantic drift.** The semantic chunker emits 140 chunks (mean 112 characters), compared with 48 for structural markdown and 26 for recursive split. A threshold calibrated for learned embeddings is too high for this lexical proxy, so many single-sentence chunks appear. Lowering the threshold merges more sentences but can also merge across topics; the 0.12 default was chosen to keep prose R@1 at 1.00, not to minimize chunk count.
 - **Dilution from oversized chunks.** Recursive split averages 610 characters and reaches 787; that keeps section context together but dilutes the query signal on the markdown fixture, where R@1 drops to 0.80. Structural chunks average 217 characters and win there.
 - **Ties at small k.** Because recall counts any overlap, a large chunk can cover many gold spans. The chunk counts and mean lengths are the counterweight; a strategy that returns one document-sized chunk would score well on recall and badly on efficiency.
+
+## Choosing a Default
+
+The spec's decision table is a useful first pass when there is no time to run the benchmark:
+
+| Property | Value | Default |
+|---|---|---|
+| Document type | Prose with no structure | Recursive split, target 800 |
+| Document type | Markdown / RFC / API docs | Structural markdown |
+| Document type | Code | AST-aware splitter (out of scope here) |
+| Paragraph length | Long, single topic | Sentence packing, target 500 |
+| Paragraph length | Short, mixed topics | Semantic clustering, threshold calibrated to the embedder |
+
+When in doubt, start with recursive split: it is the strongest single-strategy baseline in this run and in Chroma's evaluation. Switch to structural markdown only when headings are reliable; it wins the markdown fixture here. Use semantic clustering only after measuring, because its threshold is embedding-dependent and the NAACL evidence for it is mixed.
 
 ## Design Decisions
 
