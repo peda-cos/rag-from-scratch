@@ -1,0 +1,20 @@
+[project]
+name = "hybrid-retrieval-bm25-dense"
+version = "0.1.0"
+description = "Field-weighted BM25 and dense retrieval fused with reciprocal rank fusion"
+readme = "README.md"
+requires-python = ">=3.14"
+license = { text = "MIT" }
+authors = [{ name = "Pedro Monteiro" }]
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["code"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.14"
+mypy_path = "code"
+strict = true
+files = ["code"]
