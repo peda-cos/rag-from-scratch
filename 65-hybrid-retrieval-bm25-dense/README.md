@@ -157,7 +157,7 @@ The curve is flat on this fixture: with 14 documents, every k from 10 to 200 pre
 | 2.0 | 1.0 | 1.000 | 1.000 | 1.000 |
 | 1.0 | 2.0 | 0.917 | 0.958 | 0.969 |
 
-Over-weighting dense at `2.0` loses the paraphrase query. The default `1.0/1.0` is the best measured setting on this fixture.
+Over-weighting dense at `2.0` loses the literal identifier query: the keyword-heavy playbook outranks the exact symbol page once the dense vote is doubled. The default `1.0/1.0` is the best measured setting on this fixture.
 
 ### Linear score fusion
 
