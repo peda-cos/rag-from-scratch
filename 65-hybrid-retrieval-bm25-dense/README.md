@@ -95,6 +95,12 @@ Ranks are 1-based. `k=60` and both weights default to `1.0`. A document that app
 
 `code/hybrid/fusion.py` also exposes `score_fuse`, a min-max normalized linear interpolation baseline used only for comparison. It normalizes each modality's scores to `[0, 1]` and blends them with `alpha`. `HybridRetriever` never uses it.
 
+### Failure modes the demo can hide
+
+- **Out-of-vocabulary terms.** BM25's IDF is corpus-derived, so a term absent from the index contributes no lexical vote. The dense arm still returns cosine candidates for that query, but the hash embedder only sees shared subwords or hash collisions, so those neighbors are not evidence of semantics. RRF de-duplicates by document id, so a chunk cannot vote twice for the same document.
+- **Stop-token domination.** BM25 deliberately leaves function words in the index; the smoothed IDF (`+1` inside the logarithm) keeps their contribution tiny instead of using a stoplist. A corpus-specific stoplist would be the alternative, not a requirement here.
+- **Identical top-1 across modalities.** When BM25 and dense agree, RRF preserves that top-1 and the fusion looks invisible. That is correct behavior. The suite deliberately includes queries where the two modalities disagree, plus literal queries where they agree, so the fusion effect is observable rather than assumed.
+
 ## Demo Output
 
 The three demo queries target the three query classes. Measured ranks on the authored fixture:
