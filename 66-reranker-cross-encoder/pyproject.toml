@@ -1,0 +1,20 @@
+[project]
+name = "reranker-cross-encoder"
+version = "0.1.0"
+description = "Two-stage bi-encoder retrieval and from-scratch cross-encoder reranking"
+readme = "README.md"
+requires-python = ">=3.14"
+license = { text = "MIT" }
+authors = [{ name = "Pedro Monteiro" }]
+dependencies = ["numpy==2.5.5"]
+
+[tool.pytest.ini_options]
+pythonpath = ["code"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.14"
+mypy_path = "code"
+strict = true
+files = ["code"]
