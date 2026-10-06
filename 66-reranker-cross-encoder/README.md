@@ -93,13 +93,15 @@ This is the measurement the lesson asks for. `N` is the number of pairs scored p
 
 | N | Stage-1 recall@N | Stage-1 top-1@K | Rerank top-1 | Rerank recall@K | MRR@K | nDCG@K | Retrieve ms | Rerank ms | Pairs scored |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 5 | 0.833 | 0.667 | 0.750 | 0.833 | 0.778 | 0.792 | 0.077 | 1.493 | 5.0 |
-| 8 | 0.917 | 0.667 | 0.833 | 0.917 | 0.861 | 0.875 | 0.088 | 2.509 | 8.0 |
-| 10 | 1.000 | 0.667 | **0.917** | 1.000 | **0.944** | **0.958** | 0.095 | 3.396 | 10.0 |
-| 12 | 1.000 | 0.667 | **0.917** | 1.000 | **0.944** | **0.958** | 0.105 | 4.319 | 12.0 |
-| 15 | 1.000 | 0.667 | 0.833 | 1.000 | 0.903 | 0.928 | 0.088 | 4.827 | 15.0 |
-| 20 | 1.000 | 0.667 | 0.833 | 1.000 | 0.889 | 0.917 | 0.107 | 7.046 | 20.0 |
-| 22 | 1.000 | 0.667 | 0.833 | 1.000 | 0.889 | 0.917 | 0.101 | 7.799 | 22.0 |
+| 5 | 0.833 | 0.667 | 0.750 | 0.833 | 0.778 | 0.792 | 0.094 | 1.701 | 5.0 |
+| 8 | 0.917 | 0.667 | 0.833 | 0.917 | 0.861 | 0.875 | 0.117 | 2.990 | 8.0 |
+| 10 | 1.000 | 0.667 | **0.917** | 1.000 | **0.944** | **0.958** | 0.126 | 3.814 | 10.0 |
+| 12 | 1.000 | 0.667 | **0.917** | 1.000 | **0.944** | **0.958** | 0.114 | 4.723 | 12.0 |
+| 15 | 1.000 | 0.667 | 0.833 | 1.000 | 0.903 | 0.928 | 0.113 | 6.340 | 15.0 |
+| 20 | 1.000 | 0.667 | 0.833 | 1.000 | 0.889 | 0.917 | 0.125 | 9.111 | 20.0 |
+| 22 | 1.000 | 0.667 | 0.833 | 1.000 | 0.889 | 0.917 | 0.130 | 9.997 | 22.0 |
+
+Quality metrics are deterministic for the pinned seed. Wall-clock timings vary by roughly 10–20% between runs; the table is one local run, not a confidence interval.
 
 Reading the curve:
 
@@ -154,6 +156,7 @@ export RERANK_BASE_URL=http://localhost:8089
 ## Limitations
 
 - **Toy model, not a production ranker.** 43k parameters, random initialization, one block, mean pooling, no pretrained language knowledge. The lexical prior does much of the work. Do not compare the 0.917 to a 22M or 568M checkpoint.
+- **Deterministic hashing has collisions.** The 1,024-entry table maps arbitrary tokens into 1,024 ids. Collisions are possible and are not mitigated; a larger vocabulary or a learned byte-level tokenizer would reduce them.
 - **Small, in-domain fixture.** 22 documents and 12 evaluation queries. The split is leak-filtered, but both sides share the uploads domain. A single seed is used; no confidence interval or multi-seed variance is reported.
 - **N is capped by corpus size.** The sweep stops at 22; it cannot show a 50–100 candidate curve or a production latency budget.
 - **Timings are local medians.** Python/NumPy float64 on one CPU, 12 queries, no warm-up control beyond process start, no p95, no GPU. They show the shape of the latency-quality trade-off, not a service SLO.

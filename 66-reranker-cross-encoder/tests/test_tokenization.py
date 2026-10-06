@@ -85,5 +85,7 @@ def test_invalid_tokenizer_sizes_are_rejected() -> None:
         tokenize_pair("q", "d", vocab_size=3)
     with pytest.raises(ValueError):
         tokenize_pair("q", "d", max_length=2)
+    with pytest.raises(ValueError, match="too small"):
+        tokenize_pair("q", "d", max_length=4)
     with pytest.raises(ValueError):
         token_id("q", vocab_size=3)

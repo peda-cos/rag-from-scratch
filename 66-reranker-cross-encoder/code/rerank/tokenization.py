@@ -118,7 +118,8 @@ def tokenize_pair(
 
     The document is truncated before the query so a long passage cannot crowd
     out the query signal.  When both sides have content, one document token is
-    reserved so extreme truncation still produces a pair the model can score.
+    reserved so extreme truncation still produces a pair the model can score;
+    at least two content slots are required in that case.
     The three special tokens are always preserved.
     """
     if vocab_size <= RESERVED_IDS:
@@ -129,6 +130,10 @@ def tokenize_pair(
     query_tokens = content_tokens(query)
     document_tokens = content_tokens(document)
     available = max_length - 3
+    if query_tokens and document_tokens and available < 2:
+        raise ValueError(
+            "max_length is too small to pack query and document content"
+        )
     query_limit = available
     if query_tokens and document_tokens and available >= 2:
         query_limit = available - 1
