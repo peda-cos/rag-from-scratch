@@ -130,7 +130,7 @@ Reading the curve:
 
 **Held-out queries, with a leak filter.** Training and evaluation queries are disjoint, and `tests/test_corpus.py` enforces that no training query shares 45% or more of its tokens with any evaluation query (token Jaccard). Six authored training queries that violated that threshold were removed. This is stricter than "no exact duplicate", but it is still an in-domain split: both sets talk about uploads, so the metrics measure in-domain reranking, not zero-shot generalization.
 
-**Batch the pool.** `CrossEncoder._batch_encode` packs all N candidates into one padded tensor and calls `forward` once. The rerank latency in the table is for one batched pass, not N Python-level forward calls.
+**Batch the pool.** `CrossEncoder._batch_encode` packs all N candidates into one padded tensor and calls `forward` once. The rerank latency in the table is for one batched pass, not N Python-level forward calls. The pipeline always packs the query first; swapping query and document changes the score, and `test_query_first_order_changes_the_score` covers that asymmetry.
 
 **Cache by `(query, doc_id)`.** `ScoreCache` avoids rescoring a stable corpus for a repeated query and reports hits, misses, and pairs actually scored. The fixture corpus is immutable; a real deployment must invalidate on document change.
 
