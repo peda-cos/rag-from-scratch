@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "queries": [
+    {
+      "qid": "q1",
+      "query": "when is a multipart upload aborted automatically",
+      "gold_doc_ids": ["abort-threshold"],
+      "graded_relevance": {"abort-threshold": 3},
+      "gold_answer_substring": "three failed parts"
+    },
+    {
+      "qid": "q2",
+      "query": "MAX_PART_CONCURRENCY",
+      "gold_doc_ids": ["concurrency"],
+      "graded_relevance": {"concurrency": 3},
+      "gold_answer_substring": "four per transfer"
+    },
+    {
+      "qid": "q3",
+      "query": "presigned URL lifetime",
+      "gold_doc_ids": ["presign-ttl"],
+      "graded_relevance": {"presign-ttl": 3},
+      "gold_answer_substring": "900 seconds"
+    },
+    {
+      "qid": "q4",
+      "query": "403 expired URL or missing IAM permission",
+      "gold_doc_ids": ["iam", "presign-ttl"],
+      "graded_relevance": {"iam": 3, "presign-ttl": 2},
+      "gold_answer_substring": "missing put permission"
+    },
+    {
+      "qid": "q5",
+      "query": "per-part checksum algorithm",
+      "gold_doc_ids": ["checksum"],
+      "graded_relevance": {"checksum": 3},
+      "gold_answer_substring": "SHA-256"
+    },
+    {
+      "qid": "q6",
+      "query": "tenant storage quota 507",
+      "gold_doc_ids": ["quota"],
+      "graded_relevance": {"quota": 3},
+      "gold_answer_substring": "507"
+    },
+    {
+      "qid": "q7",
+      "query": "resume an interrupted transfer at the last acknowledged part",
+      "gold_doc_ids": ["resume"],
+      "graded_relevance": {"resume": 3},
+      "gold_answer_substring": "last acknowledged part"
+    },
+    {
+      "qid": "q8",
+      "query": "how soon are incomplete multipart uploads removed",
+      "gold_doc_ids": ["lifecycle"],
+      "graded_relevance": {"lifecycle": 3},
+      "gold_answer_substring": "seven days"
+    }
+  ]
+}
