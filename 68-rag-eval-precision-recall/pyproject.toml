@@ -1,0 +1,20 @@
+[project]
+name = "rag-eval-precision-recall"
+version = "0.1.0"
+description = "Six-metric RAG evaluation harness: precision, recall, MRR, nDCG, faithfulness, answer relevance"
+readme = "README.md"
+requires-python = ">=3.14"
+license = { text = "MIT" }
+authors = [{ name = "Pedro Monteiro" }]
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["code"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.14"
+mypy_path = "code"
+strict = true
+files = ["code"]
