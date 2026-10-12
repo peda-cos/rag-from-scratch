@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "chunker": {
+    "strategy": "recursive",
+    "target_chars": 260,
+    "overlap": 0,
+    "separators": ["\n\n", "\n", ". ", "? ", "! ", " "]
+  },
+  "queries": [
+    {
+      "qid": "q1",
+      "query": "why can a stale artifact be reused when the lock hash is missing",
+      "gold_anchors": ["cache-key:0"],
+      "graded_relevance": {"cache-key:0": 3},
+      "gold_answer_substring": "lock hash"
+    },
+    {
+      "qid": "q2",
+      "query": "what happens when a remote cache lookup times out during a build",
+      "gold_anchors": ["remote-cache:0", "debug:0"],
+      "graded_relevance": {"remote-cache:0": 3, "debug:0": 1},
+      "gold_answer_substring": "200 ms timeout"
+    },
+    {
+      "qid": "q3",
+      "query": "how long does garbage collection wait before deleting an object",
+      "gold_anchors": ["gc:0"],
+      "graded_relevance": {"gc:0": 3},
+      "gold_answer_substring": "24 hours"
+    },
+    {
+      "qid": "q4",
+      "query": "what code does an expired cache token return",
+      "gold_anchors": ["auth:0", "debug:0"],
+      "graded_relevance": {"auth:0": 3, "debug:0": 1},
+      "gold_answer_substring": "401"
+    }
+  ]
+}

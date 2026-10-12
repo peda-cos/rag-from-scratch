@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "query": "which value controls how long unused cache entries survive",
+      "candidates": [
+        {"anchor": "eviction:0", "relevance": 1.0},
+        {"anchor": "quota:0", "relevance": 0.25},
+        {"anchor": "signing:0", "relevance": 0.0}
+      ]
+    },
+    {
+      "query": "why does an upload receive 503 responses",
+      "candidates": [
+        {"anchor": "concurrency:0", "relevance": 1.0},
+        {"anchor": "auth:0", "relevance": 0.25},
+        {"anchor": "metrics:0", "relevance": 0.0}
+      ]
+    },
+    {
+      "query": "where is the artifact digest checked after download",
+      "candidates": [
+        {"anchor": "signing:0", "relevance": 1.0},
+        {"anchor": "compression:0", "relevance": 0.25},
+        {"anchor": "cache-key:0", "relevance": 0.0}
+      ]
+    },
+    {
+      "query": "how can I see whether reads are served from cache",
+      "candidates": [
+        {"anchor": "metrics:0", "relevance": 1.0},
+        {"anchor": "eviction:0", "relevance": 0.25},
+        {"anchor": "retention:0", "relevance": 0.0}
+      ]
+    },
+    {
+      "query": "what happens to an archived namespace after thirty days",
+      "candidates": [
+        {"anchor": "retention:0", "relevance": 1.0},
+        {"anchor": "gc:0", "relevance": 0.25},
+        {"anchor": "quota:0", "relevance": 0.0}
+      ]
+    },
+    {
+      "query": "which lookup budget applies before a rebuild",
+      "candidates": [
+        {"anchor": "remote-cache:0", "relevance": 1.0},
+        {"anchor": "debug:0", "relevance": 0.5},
+        {"anchor": "lookup-metrics:0", "relevance": 0.0}
+      ]
+    },
+    {
+      "query": "what should an operator check when artifact compression is skipped",
+      "candidates": [
+        {"anchor": "compression:0", "relevance": 1.0},
+        {"anchor": "signing:0", "relevance": 0.25},
+        {"anchor": "gc:0", "relevance": 0.0}
+      ]
+    }
+  ]
+}

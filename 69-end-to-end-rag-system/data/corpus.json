@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "documents": [
+    {
+      "doc_id": "cache-key",
+      "title": "Cache key composition",
+      "symbol": "CACHE_KEY_VERSION",
+      "text": "The cache key combines the toolchain digest, the target platform, and the dependency lock hash. Changing any component produces a new key. A key that omits the lock hash can reuse stale artifacts from an older build. The version field changes only when the key format itself changes."
+    },
+    {
+      "doc_id": "eviction",
+      "title": "Eviction policy",
+      "symbol": "EVICT_AFTER_DAYS",
+      "text": "Entries that are unused for 30 days are evicted from the cache. Pinned entries never expire while their pin remains. Eviction runs hourly and frees storage before the quota check. A namespace can request a longer window through policy."
+    },
+    {
+      "doc_id": "quota",
+      "title": "Tenant cache quota",
+      "symbol": "TENANT_CACHE_BYTES",
+      "text": "Each tenant receives 2 TiB of cache storage. Writes fail with HTTP 429 when the quota is exhausted. Deleting a namespace releases its bytes immediately. The quota is shared by every repository in the tenant."
+    },
+    {
+      "doc_id": "remote-cache",
+      "title": "Remote cache fallback",
+      "symbol": "REMOTE_CACHE_URL",
+      "text": "A local miss queries the remote cache before the build starts. The remote lookup has a 200 ms timeout. A timeout falls back to a build, not an error. Remote hits are promoted into the local cache after download."
+    },
+    {
+      "doc_id": "compression",
+      "title": "Artifact compression",
+      "symbol": "CACHE_COMPRESSION",
+      "text": "Artifacts are stored with zstd level 3 by default. Higher levels reduce storage but increase CPU time. Compression is skipped for artifacts below 4 KiB. The setting applies to new uploads only."
+    },
+    {
+      "doc_id": "signing",
+      "title": "Artifact signing",
+      "symbol": "SIGNING_KEY_ID",
+      "text": "Every artifact is signed with the active signing key. Verification happens on download, not on upload. A rotated key must remain available for 90 days. Unsigned artifacts are rejected by the download endpoint."
+    },
+    {
+      "doc_id": "concurrency",
+      "title": "Upload concurrency",
+      "symbol": "MAX_UPLOAD_THREADS",
+      "text": "Limit uploads to eight threads per build. More threads increase throughput until the network saturates. Retry 503 responses with jittered backoff. Concurrency is enforced per build, not per tenant."
+    },
+    {
+      "doc_id": "gc",
+      "title": "Garbage collection",
+      "symbol": "GC_GRACE_HOURS",
+      "text": "Garbage collection waits 24 hours after deletion. The grace period lets in-flight builds finish. Objects pinned by a running build are skipped. After the grace period the object is removed permanently."
+    },
+    {
+      "doc_id": "metrics",
+      "title": "Cache metrics",
+      "symbol": "CACHE_HIT_RATIO",
+      "text": "The hit ratio counts artifact reads served from cache divided by all reads. A miss caused by a timeout still counts as a miss. Dashboards refresh every minute. The metric is reported per namespace and per repository."
+    },
+    {
+      "doc_id": "auth",
+      "title": "Token authentication",
+      "symbol": "CACHE_TOKEN_TTL",
+      "text": "Tokens expire after 15 minutes. An expired token returns 401 before any cache lookup. Refresh tokens are not accepted by the artifact endpoint. Issue a new token through the build controller."
+    },
+    {
+      "doc_id": "debug",
+      "title": "Debug a cache miss",
+      "symbol": null,
+      "text": "Enable debug logging to print the computed key and the lookup path. A key mismatch means the inputs changed. An expired token logs 401 before the lookup fails. A timeout means the remote cache was unreachable."
+    },
+    {
+      "doc_id": "retention",
+      "title": "Namespace retention",
+      "symbol": "NAMESPACE_RETENTION_DAYS",
+      "text": "Namespaces inactive for 180 days are archived. Archived namespaces can be restored within 30 days. After that window the data is deleted. Retention policy is configured per organization."
+    },
+    {
+      "doc_id": "lookup-metrics",
+      "title": "Cache lookup metrics",
+      "symbol": "CACHE_LOOKUP_TIMEOUTS",
+      "text": "Every cache lookup during a build records a hit or a miss. The lookup timeout is exported as a counter. Remote builds aggregate lookup timeouts per tenant. Dashboards show the timeout rate for each cache."
+    },
+    {
+      "doc_id": "deletion-queue",
+      "title": "Deletion queue",
+      "symbol": "DELETION_QUEUE_DEPTH",
+      "text": "Deleting an object adds it to the garbage collection queue. The queue processes deleted objects in batches. An object waits in the queue until a worker claims it. Queue depth is exported as a metric."
+    },
+    {
+      "doc_id": "stale-lock",
+      "title": "Stale lock recovery",
+      "symbol": "STALE_LOCK_TIMEOUT",
+      "text": "A stale lock blocks a build until the coordinator removes it. The lock hash is stored with the build record. A missing lock is recreated automatically. Recovery logs the lock owner and the artifact path."
+    },
+    {
+      "doc_id": "lock-policy",
+      "title": "Lock policy",
+      "symbol": "LOCK_POLICY_VERSION",
+      "text": "Every build records the lock policy version. The lock hash is checked when the policy changes. A stale policy entry is removed by the coordinator. Artifact retention follows the policy."
+    },
+    {
+      "doc_id": "artifact-index",
+      "title": "Artifact index",
+      "symbol": "ARTIFACT_INDEX_SHARD",
+      "text": "The artifact index maps a content hash to a storage shard. An artifact lookup does not read the lock file. Missing entries are rebuilt by the writer. Stale index rows are compacted hourly."
+    },
+    {
+      "doc_id": "build-record",
+      "title": "Build record metadata",
+      "symbol": "BUILD_RECORD_SCHEMA",
+      "text": "Each build record stores the toolchain digest and the artifact path. The record does not store the lock hash. A missing record is rebuilt from the log. Stale records are archived after a week."
+    }
+  ]
+}
